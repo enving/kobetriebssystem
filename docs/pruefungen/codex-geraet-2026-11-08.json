@@ -23,5 +23,20 @@
     "hermes": "not repeated: independently accepted",
     "live_skill_selection": "not tested",
     "live_update_rollback": "not tested"
+  },
+  "authorized_resume": {
+    "permission": "one fresh process with RemoteSigned, only absent central policy restriction",
+    "preflight_connection_results": [
+      "timeout",
+      "host is down"
+    ],
+    "policy_list_checked": false,
+    "hashes_rechecked": false,
+    "test_process_started": false,
+    "model_started": false,
+    "policy_changed": false,
+    "permission_consumed": false,
+    "blocker": "test device currently unreachable",
+    "next": "restore device reachability, then policy/hash preflight before the one authorized process"
   }
 }

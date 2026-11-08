@@ -73,3 +73,11 @@ Das private temporäre Paket bleibt für die Wiederaufnahme erhalten; es enthäl
 Lerneintrag: Erreichbarkeit, Client-Login und Skriptausführbarkeit sind getrennte Prüftore.
 Prüffall: Quellhashes und Syntax können bestehen, während Restricted den Modellstart
 verhindert; dann darf weder Skillwahl noch fachliche Abnahme als bestanden gelten.
+
+Fortsetzung nach ausdrücklicher Freigabe für genau einen frischen RemoteSigned-Prozess:
+Die lesende Vorprüfung erreichte das Gerät nicht (Timeout, danach Host is down).
+Deshalb wurden zentrale Richtlinien und Paket-/Treiberhashes noch nicht erneut geprüft;
+kein Testprozess oder Modellaufruf gestartet, keine Policy geändert. Die einmalige
+Freigabe bleibt ungenutzt. Wiederaufnahme erst bei erreichbarem Gerät: Get-ExecutionPolicy
+-List/effective und Hashvergleich; bei MachinePolicy/UserPolicy-Sperre stoppen.
+Kein neuer Issue-Abnahmenachweis aus diesem Verbindungsbefund.
