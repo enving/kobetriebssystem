@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-08",
+  "source_version": "2026.11.08-9a30573",
+  "client": "codex-cli 0.167.0-alpha.3.2",
+  "admin": false,
+  "existing_chatgpt_login": true,
+  "package_files_verified": 30,
+  "all_source_hashes_match": true,
+  "synthetic_extra_files": [
+    "notiz.md"
+  ],
+  "powershell_syntax_errors": 0,
+  "attempt": {
+    "launcher_exit": 1,
+    "model_started": false,
+    "client_log_exists": false,
+    "blocker": "PowerShell Restricted: script execution disabled",
+    "sandbox_bypass": false,
+    "policy_changed": false
+  },
+  "limits": {
+    "claude": "not attempted: unavailable on test date",
+    "hermes": "not repeated: independently accepted",
+    "live_skill_selection": "not tested",
+    "live_update_rollback": "not tested"
+  }
+}

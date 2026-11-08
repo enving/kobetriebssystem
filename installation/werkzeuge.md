@@ -42,3 +42,34 @@ Dieselben 11 Fälle laufen gegen alle Adapter (Claude Code, Codex, OpenCode, Pi)
 - OpenCode: Managed Config mit `plugin`-Eintrag erzwingt das Plugin wirklich (Admin nötig).
 - Pi: Installation, Erweiterung im echten Lauf, Firmenebene.
 - Dateischutz per ACL als Standard in der Vorlage beschreiben (`SICHERHEIT.md`).
+
+## Geräteprobe Codex · 08.11.2026
+
+Vorhandener Windows-Client `codex-cli 0.167.0-alpha.3.2`, bestehender ChatGPT-Login,
+Nutzer ohne Adminrechte und aktive Desktop-Sitzung bestätigt. Kein Zugang übernommen.
+Das bereits abgenommene Codex-Paket wurde in einen eigenen temporären Testordner
+übertragen; sämtliche Quell-Dateihashes stimmen überein. Hinzu kam nur eine erfundene
+Besprechungsnotiz. [Bereinigte Messung](../docs/pruefungen/codex-geraet-2026-11-08.json).
+
+Reproduzierbarer Start auf dem Testgerät (Paket und `notiz.md` müssen vorhanden sein):
+
+```powershell
+.\docs\pruefungen\codex-geraet.ps1 -Paket <Testordner>
+```
+
+Der [Treiber](../docs/pruefungen/codex-geraet.ps1) verwendet den vorhandenen Client,
+gpt-6.1-sol, read-only, leere Standardeingabe, eine frische ephemere Sitzung und
+120 Sekunden Zeitgrenze. Er stellt keine Anmeldung her und kopiert keine Konfiguration.
+Hier wurde der Aufruf vor dem Modellstart durch PowerShell `Restricted` verweigert
+(Exit 1: Skriptausführung deaktiviert). AST-Syntaxprüfung: 0 Fehler; keine Client-Ereignisdatei.
+Keine Richtlinie geändert oder umgangen. Der Treiber ist damit vorbereitet, nicht live abgenommen.
+Für eine Wiederholung muss zuerst ein zulässiger Ausführungsweg am Gerät geklärt sein.
+
+Die alte Vermutung eines fehlenden SSH-Zugangs ist überholt. Modellantwort, automatische
+Skillwahl, Prüferübergabe sowie Update/Rücknahme im echten Client bleiben ungeprüft.
+Claude wurde wegen der Tagesgrenze nicht gestartet, die abgenommene Hermes-Probe nicht wiederholt.
+Das private temporäre Paket bleibt für die Wiederaufnahme erhalten; es enthält keine Auth.
+
+Lerneintrag: Erreichbarkeit, Client-Login und Skriptausführbarkeit sind getrennte Prüftore.
+Prüffall: Quellhashes und Syntax können bestehen, während Restricted den Modellstart
+verhindert; dann darf weder Skillwahl noch fachliche Abnahme als bestanden gelten.
