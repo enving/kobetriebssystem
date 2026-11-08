@@ -38,5 +38,38 @@
     "permission_consumed": false,
     "blocker": "test device currently unreachable",
     "next": "restore device reachability, then policy/hash preflight before the one authorized process"
+  },
+  "fresh_thread_resume": {
+    "checked_at": "2026-11-08T22:11:15+00:00",
+    "checked_source_head": "37890e9607b0e76074b652c31f0186a3f1acc472",
+    "outcome": "blocked before remote command execution",
+    "connection_attempts": [
+      {
+        "exit": 255,
+        "documented_key_path_used": false,
+        "discarded_reason": "literal identity placeholder in documented command; corrected locally before conclusive probe",
+        "stderr": "Warning: Identity file [PLACEHOLDER] not accessible: No such file or directory.\nssh: connect to host [TEST DEVICE] port 22: Operation timed out"
+      },
+      {
+        "exit": 255,
+        "documented_key_path_used": true,
+        "stderr": "ssh: connect to host [TEST DEVICE] port 22: Operation timed out"
+      }
+    ],
+    "ssh_protection_changed": false,
+    "policy_list_checked": false,
+    "effective_policy_checked": false,
+    "central_policy_checked": false,
+    "hashes_rechecked": false,
+    "prepared_temp_tree_rechecked": false,
+    "remote_test_process_started": false,
+    "model_started": false,
+    "client_events_observed": false,
+    "automatic_skill_selection_tested": false,
+    "functional_result_tested": false,
+    "policy_changed": false,
+    "permission_consumed": false,
+    "blocker": "SSH connection timeout with documented existing key; remote preflight could not execute",
+    "next": "Device must accept the documented SSH connection; recheck central/effective policies, prepared tree and source/driver hashes before the one authorized process. No additional permission requested."
   }
 }

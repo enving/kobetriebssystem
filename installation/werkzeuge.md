@@ -81,3 +81,35 @@ kein Testprozess oder Modellaufruf gestartet, keine Policy geändert. Die einmal
 Freigabe bleibt ungenutzt. Wiederaufnahme erst bei erreichbarem Gerät: Get-ExecutionPolicy
 -List/effective und Hashvergleich; bei MachinePolicy/UserPolicy-Sperre stoppen.
 Kein neuer Issue-Abnahmenachweis aus diesem Verbindungsbefund.
+
+
+### Frischer Geräteversuch · 08.11.2026
+
+Nach erneuter Meldung der Gerätebereitschaft wurde die lesende Vorprüfung hier
+selbst wiederholt. Der erste lokale Aufruf enthielt den Schlüsselplatzhalter aus
+dem dokumentierten Befehlsbeispiel; er wurde verworfen und für die maßgebliche
+Gegenprobe durch den dort verwiesenen vorhandenen Schlüsselpfad ersetzt.
+Auch diese Gegenprobe erreichte das Gerät nicht. Bereinigtes echtes SSH-Protokoll:
+
+```text
+exit: 255
+ssh: connect to host [TEST DEVICE] port 22: Operation timed out
+```
+
+Daher sind zentrale und effektive PowerShell-Richtlinien, Tempbaum und Hashes
+weiterhin nicht erneut geprüft. Kein RemoteSigned-Testprozess, kein Modellstart,
+keine Werkzeugereignisse und keine fachliche Ausgabe. Automatische Skillwahl ist
+ungeprüft. Keine Richtlinie oder SSH-Schutzvorgabe geändert; die einmalige
+Prozessfreigabe bleibt ungenutzt. Der frühere Transport-/Syntaxnachweis bleibt
+historisch und belegt die heutige Verfügbarkeit des Tempbaums nicht.
+
+Lerneintrag: Die Meldung „Gerät an“ ersetzt keine gemessene Erreichbarkeit.
+Prüffall: SSH-Timeout vor Ausführung der Vorprüfung lässt Prozessfreigabe und
+fachliche Abnahme offen; Login- und Transportnachweise ändern daran nichts.
+
+Wiederaufnahmebedingung: dokumentierter SSH-Zugang antwortet. Dann zuerst
+Get-ExecutionPolicy -List/effective einschließlich MachinePolicy/UserPolicy,
+vorhandenen Tempbaum sowie Paket-/Treiberhashes prüfen. Erst ohne zentrale Sperre
+den bereits freigegebenen einmaligen Prozess starten; nach Fehler oder Limit stoppen.
+Issue #25 bleibt offen, unabhängige Abnahme ausstehend. Keine Wiederholung fertiger
+Pi-/Hermes-/Paketmessungen, kein weiterer Faden oder Unteragent angelegt.
