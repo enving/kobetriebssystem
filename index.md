@@ -20,4 +20,5 @@ Diese strukturierte und nach **Funktionsbereichen** gruppierte Übersicht macht 
 | **6. Doku**                      | `PRD.md`                                       | Anforderungen      | Umfang, MVP, Lückenregister der Vorlage                            |
 |                                  | `Übergabe.md`                                  | Stand              | Offene Fragen, nächste Schritte, Test-Branch                       |
 |                                  | `docs/`                                        | Entwurf            | Anmerkungen, Recherche, Szenarien, Beobachtungen |
+|                                  | `analysen/`                                    | Analyse            | Auswertungen zu Einzelfragen (z. B. Sprachassistent-Onboarding), verallgemeinert |
 |                                  | `automatisierungen/takt.md`                    | Taktplan           | Welche Routine wann läuft, Auftrag je Routine                      |
