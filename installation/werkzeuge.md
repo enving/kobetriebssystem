@@ -42,3 +42,74 @@ Dieselben 11 Fälle laufen gegen alle Adapter (Claude Code, Codex, OpenCode, Pi)
 - OpenCode: Managed Config mit `plugin`-Eintrag erzwingt das Plugin wirklich (Admin nötig).
 - Pi: Installation, Erweiterung im echten Lauf, Firmenebene.
 - Dateischutz per ACL als Standard in der Vorlage beschreiben (`SICHERHEIT.md`).
+
+## Geräteprobe Codex · 08.11.2026
+
+Vorhandener Windows-Client `codex-cli 0.167.0-alpha.3.2`, bestehender ChatGPT-Login,
+Nutzer ohne Adminrechte und aktive Desktop-Sitzung bestätigt. Kein Zugang übernommen.
+Das bereits abgenommene Codex-Paket wurde in einen eigenen temporären Testordner
+übertragen; sämtliche Quell-Dateihashes stimmen überein. Hinzu kam nur eine erfundene
+Besprechungsnotiz. [Bereinigte Messung](../docs/pruefungen/codex-geraet-2026-11-08.json).
+
+Reproduzierbarer Start auf dem Testgerät (Paket und `notiz.md` müssen vorhanden sein):
+
+```powershell
+.\docs\pruefungen\codex-geraet.ps1 -Paket <Testordner>
+```
+
+Der [Treiber](../docs/pruefungen/codex-geraet.ps1) verwendet den vorhandenen Client,
+gpt-6.1-sol, read-only, leere Standardeingabe, eine frische ephemere Sitzung und
+120 Sekunden Zeitgrenze. Er stellt keine Anmeldung her und kopiert keine Konfiguration.
+Hier wurde der Aufruf vor dem Modellstart durch PowerShell `Restricted` verweigert
+(Exit 1: Skriptausführung deaktiviert). AST-Syntaxprüfung: 0 Fehler; keine Client-Ereignisdatei.
+Keine Richtlinie geändert oder umgangen. Der Treiber ist damit vorbereitet, nicht live abgenommen.
+Für eine Wiederholung muss zuerst ein zulässiger Ausführungsweg am Gerät geklärt sein.
+
+Die alte Vermutung eines fehlenden SSH-Zugangs ist überholt. Modellantwort, automatische
+Skillwahl, Prüferübergabe sowie Update/Rücknahme im echten Client bleiben ungeprüft.
+Claude wurde wegen der Tagesgrenze nicht gestartet, die abgenommene Hermes-Probe nicht wiederholt.
+Das private temporäre Paket bleibt für die Wiederaufnahme erhalten; es enthält keine Auth.
+
+Lerneintrag: Erreichbarkeit, Client-Login und Skriptausführbarkeit sind getrennte Prüftore.
+Prüffall: Quellhashes und Syntax können bestehen, während Restricted den Modellstart
+verhindert; dann darf weder Skillwahl noch fachliche Abnahme als bestanden gelten.
+
+Fortsetzung nach ausdrücklicher Freigabe für genau einen frischen RemoteSigned-Prozess:
+Die lesende Vorprüfung erreichte das Gerät nicht (Timeout, danach Host is down).
+Deshalb wurden zentrale Richtlinien und Paket-/Treiberhashes noch nicht erneut geprüft;
+kein Testprozess oder Modellaufruf gestartet, keine Policy geändert. Die einmalige
+Freigabe bleibt ungenutzt. Wiederaufnahme erst bei erreichbarem Gerät: Get-ExecutionPolicy
+-List/effective und Hashvergleich; bei MachinePolicy/UserPolicy-Sperre stoppen.
+Kein neuer Issue-Abnahmenachweis aus diesem Verbindungsbefund.
+
+
+### Frischer Geräteversuch · 08.11.2026
+
+Nach erneuter Meldung der Gerätebereitschaft wurde die lesende Vorprüfung hier
+selbst wiederholt. Der erste lokale Aufruf enthielt den Schlüsselplatzhalter aus
+dem dokumentierten Befehlsbeispiel; er wurde verworfen und für die maßgebliche
+Gegenprobe durch den dort verwiesenen vorhandenen Schlüsselpfad ersetzt.
+Auch diese Gegenprobe erreichte das Gerät nicht. Bereinigtes echtes SSH-Protokoll:
+
+```text
+exit: 255
+ssh: connect to host [TEST DEVICE] port 22: Operation timed out
+```
+
+Daher sind zentrale und effektive PowerShell-Richtlinien, Tempbaum und Hashes
+weiterhin nicht erneut geprüft. Kein RemoteSigned-Testprozess, kein Modellstart,
+keine Werkzeugereignisse und keine fachliche Ausgabe. Automatische Skillwahl ist
+ungeprüft. Keine Richtlinie oder SSH-Schutzvorgabe geändert; die einmalige
+Prozessfreigabe bleibt ungenutzt. Der frühere Transport-/Syntaxnachweis bleibt
+historisch und belegt die heutige Verfügbarkeit des Tempbaums nicht.
+
+Lerneintrag: Die Meldung „Gerät an“ ersetzt keine gemessene Erreichbarkeit.
+Prüffall: SSH-Timeout vor Ausführung der Vorprüfung lässt Prozessfreigabe und
+fachliche Abnahme offen; Login- und Transportnachweise ändern daran nichts.
+
+Wiederaufnahmebedingung: dokumentierter SSH-Zugang antwortet. Dann zuerst
+Get-ExecutionPolicy -List/effective einschließlich MachinePolicy/UserPolicy,
+vorhandenen Tempbaum sowie Paket-/Treiberhashes prüfen. Erst ohne zentrale Sperre
+den bereits freigegebenen einmaligen Prozess starten; nach Fehler oder Limit stoppen.
+Issue #25 bleibt offen, unabhängige Abnahme ausstehend. Keine Wiederholung fertiger
+Pi-/Hermes-/Paketmessungen, kein weiterer Faden oder Unteragent angelegt.
