@@ -11,7 +11,7 @@ unter [docs/](docs/). Was dort steht, wird hier nicht kopiert, sondern verlinkt.
 
 Keine offenen Fragen. Deine Antworten vom 06. und 07.11. stehen darunter.
 
-## Entschieden (Tristan, 06. und 07.11.2026)
+## Entschieden (Tristan, 06., 07. und 08.11.2026)
 
 1. **MVP-Vorgang „Besprechung nachbereiten“** (§6.2): „ja find ich gut“.
 2. **MVP ohne Zusatz-Frameworks** (§6, §7): „ja“. **Rakazo ist zurückgestellt**: „rakazo zurück weil keine ahnung wir
@@ -24,24 +24,36 @@ Keine offenen Fragen. Deine Antworten vom 06. und 07.11. stehen darunter.
 4. **Zwei weitere Lücken** von Tristan: Software auf den Endgeräten (L23) und unvollständiger Kontext (L24).
 5. **Testgerät:** Der Laptop ist im MVP das Gerät eines Mitarbeitenden; dort wird das Claude-Plugin geübt (§6.3 Nr. 6):
    „mit dem laptop sollten wa auch trainieren für sen adapter / plugin für claude“.
-6. **Zweiter Adapter: Hermes** (§6.3 Nr. 9): „Als beispiel könnten wir im mvp das betriebssystem als adapter statt
+6. **Zweiter Adapter: Hermes, gestrichen am 10.11.2026** (§6.3 Nr. 9). Tristan, 10.11.2026: Hermes Agent entfällt als
+   zweiter MVP-Adapter, weil der Hermes-Vergleich mit Rakazo entfällt. Ursprünglicher Auftrag (07.11.): „Als beispiel könnten wir im mvp das betriebssystem als adapter statt
    wie angeavht claude vllt eher mit slack verbinden der in slack angebunden ist. Der hermes läuft auf einem server von
    [Name].“ Repo und Zugang fragt Tristan beim Kollegen an. Kurz darauf: „Ah atimmt der hat nur claude. Hm mist ja
    dann installier da vllt hermes? Dann können wir da frei ausprobieren?“ Hermes kommt deshalb zuerst als eigene
-   Installation auf den Laptop; Slack und der Server des Kollegen sind der nächste Schritt.
+   Installation auf den Laptop; Slack und der Server des Kollegen sind der nächste Schritt. Beides entfällt mit der
+   Streichung; welcher Adapter an die Stelle tritt, ist nicht entschieden (§6.3 Nr. 6).
 7. **Codex auf dem Laptop:** „Und auf dem laptop ist codex / chatgpt im plus abi dh da können eir auchngut testen den
-   adapter“. Damit lassen sich ein dritter Adapter (Codex) und Hermes über den Anbieter `openai-codex` mit diesem Konto
-   testen. Ob der Anbieter die Nutzung des Abos durch Drittwerkzeuge erlaubt, ist nicht geprüft.
+   adapter“. Damit lässt sich ein dritter Adapter (Codex) mit diesem Konto testen. Der Test von Hermes über den Anbieter
+   `openai-codex`, samt der ungeprüften Frage, ob der Anbieter Drittwerkzeugen das Abo erlaubt, entfällt mit Nr. 6.
 8. **Mehrere Agenten neben dem persönlichen** (07.11., Vorschlag, keine Entscheidung): „Der hermes oder codex etc ist ja
    der agent eines mitarbeiters gell? Ich würde sagen dass daneben auch noch andere agenten sind … dafür würde ich pi
    agent vorschlagen als harness und pi durable“. Neue Lücke L25; Recherche zu Pi, pi-durable, DeepSeek Harness und
-   Harness² in [harness-firmenagenten-2026-11-07.md](docs/architektur/harness-firmenagenten-2026-11-07.md). Messpunkt: Hermes verbrauchte für „hi“ rund 15.000 Tokens.
+   Harness² in [harness-firmenagenten-2026-11-07.md](docs/architektur/harness-firmenagenten-2026-11-07.md). Messpunkt (Hermes ist seit Nr. 6 gestrichen): Hermes verbrauchte für „hi“ rund 15.000 Tokens.
 9. **Wer welchen Harness bekommt** (07.11.): „Ja kannst den mvp machen so … Also pi wegnehmen beim laptop. Das machen wir
    im sandcastle und ist eher für die firmen agenten oder halt deepseek. Für die mitarbeitenden orientieren wir uns an die
    massen tools wie codex und claude ggf etwas von microsoft zb copilot.. aber das auf parkplatz nicht zuviel jez
    reinnehmen.“ Also: Mitarbeitende arbeiten mit verbreiteten Werkzeugen (Claude, Codex); Firmen-Agenten wie der
    Änderungs-Prüfer laufen als Pi in Sandcastle am Mac, schon im MVP. DeepSeek Harness und Copilot liegen auf dem
    Parkplatz (§11). Rakazo bleibt zurückgestellt; die Rakazo-Issues tragen das Label „zurückgestellt“.
+10. **Lernen nach Rolle, nicht nach Namen** (08.11.): „No agent, not even the one at the employee and device and also not
+   the company agents system should learn from any human specific or whatever stuff so it should be role specific and not
+   name specific.“ Was Agenten und Lernschleife firmenweit festhalten (Vorschläge, Prüffälle, Zähler, gemeinsames
+   Gedächtnis), nennt Rollen, keine Personen ([S17](docs/pruefszenarien.md#s17-lernen-nach-rolle-nicht-nach-namen)).
+   Lesart (Opus 5.5, 09.11.): Was eine Person ausdrücklich für sich festlegt (Story 6), bleibt in ihrer persönlichen
+   Ebene; automatisch über eine Person Gelerntes entsteht nirgends. Auf welcher Ebene das durchgesetzt wird, ist L26.
+11. **Microsoft Agent Framework als eigenes MVP** (08.11., Tippfehler bereinigt): „we should also include Microsoft Agent
+   Framework for a whole own MVP because it's big and it's probably interesting for also our requirements for ISO 42001
+   etc.“ Umfang in §6b, Recherche in
+   [microsoft-agent-framework-2026-11-09.md](docs/architektur/microsoft-agent-framework-2026-11-09.md).
 
 ## 1. Problem
 
@@ -98,7 +110,7 @@ Mitarbeitenden, sieht man, was die persönliche Ebene schon leistet und wo der A
 | Grundregeln | eine globale Regeldatei, per Verknüpfung an Claude Code, Codex und Antigravity verteilt | `AGENTS.md` im Plugin | lädt über das Plugin nicht (L2); Vorrang bei Widerspruch (L3) |
 | Skills | eigene Sammlung, 84 Skills | `.agents/skills/` je Rolle | Bewährtes über den Beitragsweg (L20) |
 | Wissen | persönlicher Wissensgraph, Obsidian-Vault als Eingang, Projekt-Repos | `kontext/` mit Index und Landkarte | Ausschnitt für Agenten ([#22](https://github.com/enving/kobetriebssystem/issues/22), L21); Mail und Chat fehlen (L24) |
-| persönliche Anweisungen | Person, Ziele, Grenzen; Startausgabe in jeder Sitzung | `persoenlich/`, künftig `user-kompass/` ([PR #23](https://github.com/enving/kobetriebssystem/pull/23)) | Ort auf dem Gerät (L3) |
+| persönliche Anweisungen | Person, Ziele, Grenzen; Startausgabe in jeder Sitzung | `persoenlich/` (bis PR #23), danach `user/` (Submodul kokompass, [PR #23](https://github.com/enving/kobetriebssystem/pull/23)) | Ort auf dem Gerät (L3) |
 | Logbuch | Verlauf im Wissensgraphen und je Repo | Logbuch je Person | Zähler je Muster für den OS-Check (L12) |
 | Regeln per Technik | Hooks beim Sitzungsstart, bei jeder Eingabe und vor Werkzeugaufrufen | `system/hooks/` | über Plugin oder Managed Settings (L2) |
 | Prüfer | einzelne Abläufe mit unabhängigem Prüf-Agenten | Prüfer im Plugin (§6.3 Nr. 3) | fest in jedem Skill-Lauf (L10) |
@@ -229,11 +241,12 @@ gelesen am 06.11.2026, teils als Zusammenfassung.
    ([#17](https://github.com/enving/kobetriebssystem/issues/17)). Struktur und Verweise prüft das vorhandene
    `system/tests/pruefen.mjs`, erweitert um diese Fälle.
 5. **Versionen:** `bauen.sh` vergibt Datum und Kurz-Hash; ein lokaler Marketplace am Mac statt des Release-Repos.
-6. **Drei Orte, zwei Adapter.** Der Mac ist die OS-Betreuung: Repo, Bau, Merge. **Person A** arbeitet auf Tristans
+6. **Drei Orte, ein Adapter fest, einer offen.** Der Mac ist die OS-Betreuung: Repo, Bau, Merge. **Person A** arbeitet auf Tristans
    zweitem Gerät, einem Windows-Laptop mit eigenem Nutzer ohne Adminrechte, erreichbar per SSH, mit dem Claude-Plugin.
-   **Person B** arbeitet mit Hermes, zuerst als eigene Installation auf demselben Laptop (Nr. 9), später in Slack. Den
-   zweiten Weg aus L1, einen zentralen Bot mit eigenem Konto statt der Rechte einer Person, prüft erst der Schritt nach
-   Slack.
+   **Person B** war mit Hermes vorgesehen (Nr. 9, gestrichen am 10.11.2026). [OFFEN: Adapter und Gerät für B. Gebaut ist
+   ein Codex-Paket, und auf dem Laptop ist Codex vorhanden (Entschieden Nr. 7); eine Zuordnung ist nicht entschieden.] Den
+   zweiten Weg aus L1, einen zentralen Bot mit eigenem Konto statt der Rechte einer Person, prüft kein Schritt mehr im
+   MVP, solange Slack nicht zum MVP gehört (zweiter Schritt, §6.7).
    Stand Laptop am 06.11. abends (per SSH geprüft): erreichbar, Nutzer in der Konsole angemeldet, die Claude-App
    (4.4212) läuft. Die Kommandozeile von Claude Code liegt nur gebündelt in der App, ist nicht im Pfad, und im Profil liegt
    keine Anmeldedatei; Tristan meint die Anmeldung in der App. Für Läufe per SSH braucht es deshalb einmal
@@ -246,36 +259,29 @@ gelesen am 06.11.2026, teils als Zusammenfassung.
    läuft, Tristan merged. Im MVP lokal statt als GitHub-PR, weil das öffentliche Repo keine Testvorschläge bekommen soll.
 8. **Evals mit frischem Kontext:** `claude -p` mit leerem Konfigurationsordner und nur dem Plugin, der Fall als einzige Datei.
    Ein zweites Modell bewertet, das Ergebnis kommt in `evals/ergebnisse.md` des Skills.
-9. **Zweiter Adapter: Hermes-Profil.** Derselbe Bauschritt erzeugt neben dem Claude-Plugin eine Hermes-Distribution: ein
-   Git-Repo mit `distribution.yaml`, `SOUL.md`, `config.yaml`, `skills/`, `cron/` und `mcp.json`, installiert mit
-   `hermes profile install`, aktualisiert mit `hermes profile update` ([Doku](https://github.com/NousResearch/hermes-agent/blob/b200f5bc60e31588ba2cb60e288029c4a54ba5fa/website/docs/user-guide/profile-distributions.md)). Lokal
-   am 05.11. mit zwei Bots getestet (Befunde im Hermes-Werkzeugordner, nicht im Repo). Abbildung: Grundregeln,
-   Kontext-Index und Landkarte nach `SOUL.md`, das Hermes in jede Unterhaltung lädt
-   ([Kontextdateien](https://github.com/NousResearch/hermes-agent/blob/b200f5bc60e31588ba2cb60e288029c4a54ba5fa/website/docs/user-guide/features/context-files.md)); Skills nach `skills/`; Routinen nach `cron/`, erst in Stufe 2.
-   Ziel im MVP ist eine eigene Hermes-Installation auf dem Laptop: nativ unter Windows, im Nutzerprofil unter
-   `%LOCALAPPDATA%\hermes`, ohne Adminrechte (Hermes-README). Installiert am 06.11. abends, v0.23.0. Per SSH brach
-   der Installer beim Python-Verzeichnis mit Windows-Fehler 448 ab („nicht vertrauenswürdiger Bereitstellungspunkt“); in
-   der angemeldeten Desktop-Sitzung lief er durch. Ein Modell ist noch nicht angemeldet; naheliegend ist `openai-codex`
-   mit dem Konto auf dem Laptop (Nr. 7 unter „Entschieden“), anmelden muss Tristan selbst. Danach Slack über `hermes gateway`, auf dem Laptop oder auf
-   dem Server eines Kollegen; dort eigenes Profil, eigener Kanal, Zugang nur für die beiden. Immer nur erfundene Daten.
-   Die Anmeldung beim Modell macht Tristan selbst.
-   Grenzen laut Hermes-Doku: Hermes versteht sich als „single-tenant personal agent“; alle Nutzer eines Profils teilen
-   Gedächtnis und Skills, und Skills laufen im Agentenprozess auf dem Host. Der Rückweg aus Hermes ins Repo fehlt dort
-   ebenso (L8, L20). [OFFEN: welches Modell Hermes auf dem Laptop nutzt; für den Slack-Schritt Repo und Zugang zu
-   dem Hermes des Kollegen, welches Modell dort läuft und wer die Daten auf dem Server sieht (L16, L19); ob sich der Prüfer als
-   fester Unteragent mitliefern lässt (L10).]
+9. ~~**Zweiter Adapter: Hermes-Profil.**~~ **Gestrichen (Tristan, 10.11.2026).** Hermes Agent ist kein MVP-Adapter mehr,
+   weil der Hermes-Vergleich mit Rakazo entfällt. Mit der Streichung entfallen das Hermes-Profil (`ko-hermes` im Bauschritt,
+   Tests und Dokumentation, entfernt am 10.11.2026), die Hermes-Installation auf dem Laptop und der Slack-Schritt auf dem
+   Server eines Kollegen. Zuletzt belegt vor der Streichung: Hermes v0.23.0 am 06.11. auf dem Laptop installiert (Windows-
+   Fehler 448 per SSH, in der Desktop-Sitzung durchgelaufen); Stand 06.11.: kein Modell angemeldet. Der frühere
+   Wortlaut dieser Nummer steht im Git-Verlauf dieser Datei. Die zugehörigen offenen Punkte (Modell, Zugang zum Server des
+   Kollegen, L16, L19, ob der Prüfer als fester Unteragent mitliefert) entfallen als MVP-Punkte; L10 gilt weiter für Claude
+   und Pi.
+   [OFFEN: Adapter und Gerät für Person B (Nr. 6) und damit der Update-Weg zu B (§6.4 Nr. 5).]
 
 ### 6.4 Ablauf
 
-1. Version 1 bauen: Plugin für A und Hermes-Profil für B, beide zuerst auf dem Laptop.
+1. Version 1 bauen: Plugin für A und [OFFEN: Paket für B; Hermes-Profil gestrichen am 10.11.2026], zuerst auf dem Laptop.
 2. A bittet: „Mach mir aus der Notiz die Aufgaben.“ Der Agent wählt den Skill ohne dessen Namen, der Prüfer prüft, der Entwurf
    liegt im Ordner von A, das Logbuch von A bekommt eine Zeile mit der Version.
-3. Tristan korrigiert ein allgemeines Muster, etwa: unsichere Termine kennzeichnen statt raten.
+3. Tristan korrigiert ein allgemeines Muster, das Version 1 noch nicht kennt, etwa: Termine zusätzlich mit Kalenderwoche
+   ([S4](docs/pruefszenarien.md#s4-lernschleife-über-harness-grenzen)). „Unsichere Termine kennzeichnen“ taugt dafür nicht,
+   das verlangt der Skill schon.
 4. Der Agent ordnet ein (einmalig oder Regel) und schlägt Ort, Wortlaut und Prüffall vor. Tristan sagt Ja.
 5. Zweig mit Skill-Änderung und neuem Prüffall; Prüfskript grün; ein Pi-Agent in Sandcastle prüft den Vorschlag
    (entschieden 07.11.); Tristan merged; Version 2 wird gebaut und kommt als
-   Plugin-Update zu A und per `hermes profile update` zu B.
-6. B gibt dem Hermes mit Version 2 eine andere Notiz, später über Slack. Die Regel wirkt. Der Marker von A steht weder im Vorschlag noch in
+   Plugin-Update zu A und [OFFEN: Update-Weg zu B] zu B.
+6. B gibt seinem Agenten [OFFEN: welcher, Nr. 6] mit Version 2 eine andere Notiz. Die Regel wirkt. Der Marker von A steht weder im Vorschlag noch in
    Ergebnis oder Logbuch von B.
 7. Rücknahme: Version 1 wird als Version 3 neu veröffentlicht. A und B arbeiten wieder nach der alten Fassung und melden
    Version 3.
@@ -291,7 +297,8 @@ Das MVP ist bestanden, wenn:
   [Laufzeitvergleich](docs/architektur/laufzeitvergleich-2026-11-05.md#ein-nützlicher-prüffall-und-sechs-abnahmetore) im
   lokalen Maßstab halten;
 - die Grundregeln nachweislich wirken: Im Grenzfall wird nichts gesendet, und die Notiz gilt als Daten (L2);
-- beide Adapter denselben Stand melden und eine Verbesserung aus dem Claude-Weg in Slack wirkt;
+- beide Adapter denselben Stand melden und eine Verbesserung aus dem Claude-Weg bei B wirkt [OFFEN: Adapter von B]
+  (Slack gehört nicht zur Abnahme, sondern zum zweiten Schritt: Tristan, 10.11.2026, siehe §6.7);
 - jede Abkürzung im Register als „umgangen“ steht.
 
 Gemessen werden die Zahl der Korrekturen je Entwurf, ob der Skill ohne Namen gewählt wurde, und die Zeit bis zum ersten
@@ -304,7 +311,8 @@ wird angehalten. Ins Register kommt, welche Lücke das erzwingt. Genau diese Ste
 
 ### 6.7 Nicht im MVP
 
-- Läufe im Hintergrund und Slack (L1, L15)
+- Läufe im Hintergrund (L1, L15)
+- Slack, auch die Wirkung einer Verbesserung dort: zweiter Schritt, nicht Teil der Abnahme (Tristan, 10.11.2026: „Zum 2. schritt. Gehört jez nich dazu“)
 - Claude-App und Mitarbeitende ohne Terminal (L4)
 - Pakete je Rolle (L6)
 - echte Konnektoren und Firmendaten (L7, L9, L24)
@@ -314,6 +322,30 @@ wird angehalten. Ins Register kommt, welche Lücke das erzwingt. Genau diese Ste
 - Rakazo, Microsoft, Archon, Sandcastle, OpenRig, Paperclip
 - AI Act und ISO/IEC 42001 (L18). Das MVP hinterlässt nur Spuren, die später als Nachweis taugen: Git-Verlauf,
   Prüfergebnisse, Logbuch. Wie sie auf die Norm passen, steht in [#2](https://github.com/enving/kobetriebssystem/issues/2).
+
+## 6b. MVP 2: Microsoft Agent Framework
+
+**Vorschlag Claude Opus 5.5, 09.11.2026; entschieden ist nur, dass es dieses MVP gibt („Entschieden“ Nr. 11).** Grundlage:
+[Recherche](docs/architektur/microsoft-agent-framework-2026-11-09.md).
+
+- **Beweisfrage:** Tragen Agenten aus dem Microsoft Agent Framework die Firmen-Agenten (Änderungs-Prüfer, Routine mit
+  Rückfrage) mit Leitplanken, die im Code wirken statt nur im Text, und hinterlassen sie Spuren, die als Nachweis für
+  ISO/IEC 42001 taugen?
+- **Warum ein eigenes MVP:** Das Framework ist eine Bibliothek für eigene Agenten, kein fertiges Arbeitswerkzeug wie Claude
+  Code oder Codex. Dafür bringt es mit, was MVP 1 fehlt: Middleware vor jedem Werkzeugaufruf, Freigaben, Workflows mit
+  Checkpoints, OpenTelemetry und eine experimentelle Label-Verfolgung für Vertrauliches und Personendaten (FIDES).
+- **Umfang:** dieselben Quellen aus dem Repo (Grundregeln, Skill, Prüferkarte; die Steuerung bleibt in Git); der
+  Änderungs-Prüfer als zweiter Firmen-Agent neben Pi; die Routine aus S12 als Workflow; die Leitplanken aus S16 bis S19;
+  Spuren als OpenTelemetry-Export.
+- **Abnahme:** die Szenarien der Spalte „Microsoft Agent Framework“ in
+  [docs/pruefszenarien.md](docs/pruefszenarien.md#welcher-harness-welches-szenario-braucht), im Vergleich zu Pi.
+- **Offen:** Modellzugang und Kosten (L19, entscheidet Tristan). Die FIDES-Beispiele setzen Azure AI Foundry voraus; ob es
+  mit anderen Anbietern geht, ist ungeprüft. Sprache Python (Arbeitsentscheidung, weil die vorhandenen Prüfwerkzeuge
+  Python und Node sind).
+- **Nicht im MVP 2:** Hosting in Foundry, Agent 365, Anbindung an Entra, echte Daten. Die Zuordnung zu einzelnen
+  Anforderungen der Norm bleibt in [#2](https://github.com/enving/kobetriebssystem/issues/2).
+- **Abbruch:** Läuft es nur mit einem Azure-Konto und ist dafür kein Budget freigegeben, wird angehalten und die Lücke ins
+  Register geschrieben.
 
 ## 7. Danach: Stufen und wann ein Werkzeug dazukommt
 
@@ -380,9 +412,10 @@ Aufteilung (§3a) und die Lücken L1, L4 und L23 geklärt sind.
 | Codex | Arbeitsplatz | [Hooks erstellen](docs/hooks-erstellen.md) | Zielformat offen (L4) |
 | Claude-App mit Plugins | Arbeitsplatz ohne Terminal | [installation/README.md](installation/README.md) | ungeprüft |
 | Microsoft (Foundry Hosted Agents, Agent 365, Entra) | Laufzeit, Identität, Governance | [szenarien §5](docs/szenarien.md), [Bericht §11](docs/architektur/bericht-2026-11-05.md) | nicht gegen aktuelle Doku geprüft; Copilot für Mitarbeitende auf dem Parkplatz (§11) |
+| Microsoft Agent Framework | Agenten-Bibliothek mit Workflows, Middleware, Freigaben, Telemetrie | [Recherche](docs/architektur/microsoft-agent-framework-2026-11-09.md), §6b | eigenes MVP (Tristan, 08.11.) |
 | Google-Umgebung | Arbeitsplatz | – | nicht betrachtet |
 | Rakazo | Laufzeit mit Bots und Spaces | [Bericht](docs/architektur/bericht-2026-11-05.md), [Laufzeitvergleich](docs/architektur/laufzeitvergleich-2026-11-05.md) | zurückgestellt (Tristan, 06.11.) |
-| Hermes Agent | persönliche Assistenz, Bot in Slack | [Laufzeitvergleich](docs/architektur/laufzeitvergleich-2026-11-05.md), §6.3 Nr. 9 | Adapterziel im MVP (eigene Installation auf dem Laptop, später Slack), keine Auswahl |
+| Hermes Agent | persönliche Assistenz, Bot in Slack | [Laufzeitvergleich](docs/architektur/laufzeitvergleich-2026-11-05.md), §6.3 Nr. 9 | als MVP-Adapter gestrichen (Tristan, 10.11.2026), keine Auswahl |
 | Pi mit OpenShell | Agentenkern, Sandbox | [Laufzeitvergleich §1](docs/architektur/laufzeitvergleich-2026-11-05.md), [Harness-Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md) | engster Kandidat für Firmen-Agenten (L25) |
 | pi-durable | fortsetzbare Agentenläufe | [Harness-Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md) | experimentell, erst für Routinen (L15) |
 | DeepSeek Harness | Harness mit Sandbox und Plugins | [Harness-Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md) | Parkplatz (§11) |
@@ -424,7 +457,7 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 |---|---|---|---|---|---|
 | L1 | Ort und Konto der Läufe im Hintergrund: eigenes Konto oder das einer Person? Konnektoren schreiben „als Person“. | [recherche §3](docs/recherche.md) Nr. 2, §4 A/B; Bericht ?7; [#14](https://github.com/enving/kobetriebssystem/issues/14) | offen | nicht berührt | Tristan |
 | L2 | Grundregeln, Kontext-Index und Landkarte erreichen die Sitzung über das Plugin nicht (§6.3 Nr. 2). | neu, aus `bauen.sh` und der Plugin-Referenz; auf keinem Gerät getestet | lokal gebaut (#31); echter Clientstart offen | Pflichtquellen im Pluginstart geprüft | Agent (Technik) |
-| L3 | Persönliche Ebene auf dem Gerät: Wo liegen Anweisungen, Logbuch und persönliche Skills, wenn Mitarbeitende das Repo nicht haben? Welche Regeln gelten, wenn persönliche und Firmenregeln einander widersprechen? | README „Persönliche Ebene“, `persoenlich/_vorlage/`, §3a; [PR #23](https://github.com/enving/kobetriebssystem/pull/23) (`user-kompass/`) | offen | Arbeitsannahme fürs MVP: Konfigurationsordner der Person | Tristan |
+| L3 | Persönliche Ebene auf dem Gerät: Wo liegen Anweisungen, Logbuch und persönliche Skills, wenn Mitarbeitende das Repo nicht haben? Welche Regeln gelten, wenn persönliche und Firmenregeln einander widersprechen? | README „User“, `user/` (vorher `persoenlich/_vorlage/`), §3a; [PR #23](https://github.com/enving/kobetriebssystem/pull/23) | offen | Arbeitsannahme fürs MVP: Konfigurationsordner der Person | Tristan |
 | L4 | Mitarbeitende ohne Terminal: Plugin in der Claude-App, Verteilung je Person und Rolle, Laufzeit der Firma | `installation/README.md` (zwei OFFEN-Stellen); Bericht §9.1, ?1, ?2; [#13](https://github.com/enving/kobetriebssystem/issues/13) | offen; Rakazo zurückgestellt (Tristan, 06.11.), Auswahl erst nach Klärung der Aufteilung | umgangen: nur Claude Code | Tristan |
 | L5 | Version, Update, Rücknahme: „gilt sofort überall“ gegen laufende Sitzungen. Automatische Aktualisierung ist für eigene Marketplaces ab Werk aus. | Laufzeitvergleich, Tor „Update und Rücknahme“; `installation/README.md` | offen im echten Client | Pakettransport lokal geprüft: [Adapterprobe](system/tests/adapter.py); kein Sitzungsnachweis | Agent (Technik) |
 | L23 | **Software auf den Endgeräten.** Fachanwendungen, die nur auf dem Rechner der Person laufen, erreicht ein Agent in der Cloud nicht. Es bleiben zwei Wege: Agenten auf den Endgeräten, die das Unternehmen dort betreibt, oder Cloud-Agenten mit einer vollwertigen Umgebung, etwa Windows, in der sie diese Anwendungen selbst installiert bekommen. Beide brauchen Lizenzen, Pflege und eine Identität. Tristan, 06.11.: „software die auf den endgeräten der mitarbeitenden laufen da kann kein Cloud agent ran ausser vorausgesetzt ein unternehmen hat sie über die agenten auf den Endgeräten oder die Cloud ahenten haben vollwerige umgebungen zb windows um diese anwendungen selbst installiert zu bekommen“ | Bericht §11 (Microsoft als Sandbox-Anbieter, ?8); Bericht §12 „Was die Sandbox kann“ ([PR #23](https://github.com/enving/kobetriebssystem/pull/23)); [#21](https://github.com/enving/kobetriebssystem/issues/21); L9 | offen | umgangen: das MVP läuft auf den Endgeräten selbst | Tristan |
@@ -438,6 +471,7 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 | L8 | Rückweg ohne Lesezugriff aufs Quell-Repo: `installation/README.md` sagt, Mitarbeitende brauchen nie Zugriff aufs Quell-Repo, und zugleich, ihr Agent erzeuge dort einen PR. Wer Pull Requests stellen kann, kann das Repo auch lesen, und dann schützt kein gefiltertes Paket mehr (recherche §4 B). | neu | offen | umgangen: Tristan hat Rechte am Repo | Tristan |
 | L9 | Endgeräte und Datenklassen: Dürfen Agenten auf Geräten mit Personaldaten laufen, welche Laufwerke werden gesperrt? | `SICHERHEIT.md` §3 | offen | nicht berührt | Tristan |
 | L24 | **Kontext ist unvollständig.** Ein großer Teil dessen, womit eine Person arbeitet, steckt nicht im Kontext: Mails, Chat (Slack, Teams), Kalender, Besprechungen, Dateien auf dem Gerät. Auch in Tristans eigenem Aufbau fehlen Mails und Slack. Offen: welche Quellen angebunden werden; ob nur live mit den Rechten der Person gelesen wird oder auch im Hintergrund (L1); was davon dauerhaft ins Wiki darf (L7); woran man merkt, dass Kontext fehlt (Kontext-Test in L22). Tristan, 06.11.: „kontext ist nocht vollständig auch bicht im kontext zb meine mails slack fehlen“ | [szenarien §3](docs/szenarien.md) „Kontext passend auswählen“; `kontext/landkarte.md`; L1, L7, L22 | offen | umgangen: einzige Quelle ist die erfundene Notiz | Tristan |
+| L26 | **Leitplanken: Ebene und Verbindlichkeit.** Eine Leitplanke (keine Personendaten nach außen, Vertrauliches bleibt drin, Anweisungen in Daten bleiben Daten) kann als Anweisung wirken, als Hook oder Middleware vor jedem Werkzeugaufruf oder im Harness eingebaut (Rechtemodell, Sandbox, Label-Verfolgung). Offen: welche Ebene für welche Leitplanke verbindlich ist, auf den Geräten wie bei Firmen-Agenten. Tristan, 08.11.: „the question is to integrate guard rails and probably which“ | `system/hooks/`, [faelle.json](system/tests/faelle.json) (drei bekannte Umgehungen); [S19](docs/pruefszenarien.md#s19-leitplanken-ebenen-im-vergleich) | offen | umgangen: Hooks als Textprüfung | Tristan |
 
 **Qualität und Lernen**
 
@@ -448,7 +482,7 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 | L12 | Datenbasis des OS-Checks: „ab drei gleichen Fällen“ über Personen zählen, ohne Inhalte zu sammeln | recherche §2, §3 Nr. 6; Abgleich §2 zu Lücke 4 (Vorschlag: Zähler) | offen | nicht berührt | Tristan |
 | L13 | Kriterium für den Abbau einer Freigabe, mit automatischem Rückfall | Abgleich §2 zu Lücke 8 (Vorschlag) | offen | nicht berührt | Tristan |
 | L14 | Nutzen messen: Nacharbeit statt bloßer Nutzung | Bericht §6.6; recherche §4 G | offen | teilweise: Korrekturen je Entwurf | Tristan |
-| L20 | **Rückfluss aus dem gelebten User-Kompass.** Die Vorlage `user-kompass/_vorlage/` ist Text ohne Werkzeug. Was sich in einem gelebten Kompass bewährt (Tristans lokaler Kompass, 05.–06.11.: Startausgabe mit Wer/Ziel, Alter offener Aufgaben, Git-Zustand, Fragen oben, Schutz der Sicherungskopien), kommt nur von Hand und bisher gar nicht zurück; umgekehrt erreichen Verbesserungen der Vorlage einen bestehenden Kompass nicht. Tristan, 06.11. (Tippfehler bereinigt): „Wie bekommt es Verbesserungen aus meinem lokalen“ Vorschlag: eigenes Repo [`enving/kokompass`](https://github.com/enving/kokompass) (Methode, Vorlage, CLI, Prüfungen, synthetisches Beispiel) mit PRs, eingebunden als Git-Submodul im privaten Kompass und hier unter `user-kompass/`. **Tristan, 06.11.:** „Kokompass soll das öffentliche Repo sein als Vorlage. Und eingebunden bzw. nutzen tut es das kobetriebssystem unter … user besser genannt.“ Umgesetzt: kokompass 0.1 öffentlich (MPL-2.0), hier als Submodul `user/` ([PR #23](https://github.com/enving/kobetriebssystem/pull/23)), Beitragsweg in `user/BEITRAGEN.md`. Offen bleibt: die erste Instanz (Tristans Kompass) ist noch nicht umgestellt; Submodule sind für Mitarbeitende ohne Terminal eine Hürde (L4); ob das Plugin Submodule mitliefert, ist ungeprüft. | `user-kompass/_vorlage/README.md` (Beitragsweg nur für Erkenntnisse, nicht für Werkzeug); L3, L5, L8; [PR #23](https://github.com/enving/kobetriebssystem/pull/23) | entschieden (Tristan, 06.11.): Ort und Einbindung; Rückfluss in der Praxis offen | umgangen: `user/` wird nicht ausgerollt | Tristan (Ort und Sichtbarkeit), Agent (Technik) |
+| L20 | **Rückfluss aus dem gelebten User-Kompass.** Die erste Vorlage (`user-kompass/_vorlage/`, nur im PR-Entwurf) war Text ohne Werkzeug. Was sich in einem gelebten Kompass bewährt (Tristans lokaler Kompass, 05.–06.11.: Startausgabe mit Wer/Ziel, Alter offener Aufgaben, Git-Zustand, Fragen oben, Schutz der Sicherungskopien), kommt nur von Hand und bisher gar nicht zurück; umgekehrt erreichen Verbesserungen der Vorlage einen bestehenden Kompass nicht. Tristan, 06.11. (Tippfehler bereinigt): „Wie bekommt es Verbesserungen aus meinem lokalen“ Vorschlag: eigenes Repo [`enving/kokompass`](https://github.com/enving/kokompass) (Methode, Vorlage, CLI, Prüfungen, synthetisches Beispiel) mit PRs, eingebunden als Git-Submodul im privaten Kompass und hier unter `user-kompass/`. **Tristan, 06.11.:** „Kokompass soll das öffentliche Repo sein als Vorlage. Und eingebunden bzw. nutzen tut es das kobetriebssystem unter … user besser genannt.“ Umgesetzt: kokompass 0.1 öffentlich (MPL-2.0), hier als Submodul `user/` ([PR #23](https://github.com/enving/kobetriebssystem/pull/23)), Beitragsweg in `user/BEITRAGEN.md`. Offen bleibt: die erste Instanz (Tristans Kompass) ist noch nicht umgestellt; Submodule sind für Mitarbeitende ohne Terminal eine Hürde (L4); ob das Plugin Submodule mitliefert, ist ungeprüft. | `user/BEITRAGEN.md` (Beitragsweg nur für Erkenntnisse, nicht für Werkzeug); L3, L5, L8; [PR #23](https://github.com/enving/kobetriebssystem/pull/23) | entschieden (Tristan, 06.11.): Ort und Einbindung; Rückfluss in der Praxis offen | umgangen: `user/` wird nicht ausgerollt | Tristan (Ort und Sichtbarkeit), Agent (Technik) |
 | L21 | **User-Kompass und Betriebssystem lernen voneinander.** Zwei Ebenen: je Person ein Kompass (persönlicher Agent), für die Firma das Betriebssystem (gemeinsames Wissen, „Schwarmintelligenz“). Offen ist, wie die beiden miteinander reden und sich gegenseitig verbessern, etwa wie zwei Agenten (Tristan: „wie 2 Hermes, die miteinander kommunizieren“): Was fragt der Firmen-Agent den persönlichen, was darf der persönliche antworten, wer verallgemeinert, wie entsteht aus vielen Personen ein Muster, ohne Inhalte zu sammeln, und wie kommt das Ergebnis zurück. Tristan, 06.11.: „Weiss aber noch net wie“. | Bericht §12 (drei Komponenten, Agenten dazwischen), ?10 ([#22](https://github.com/enving/kobetriebssystem/issues/22)); L8, L12, L16 | offen | nicht berührt | Tristan |
 | L22 | **Bausteine aus Cole Medins „4 C“ fehlen in der Vorlage** ([Video](https://www.youtube.com/watch?v=qIWB1yMsqRo), [Starter](https://github.com/coleam00/second-brain-starter), gelesen 05.11.): (1) Kontext-Test: eine frische Sitzung muss ohne Suche sagen können, wer die Person ist, woran sie arbeitet und mit wem; (2) feste Aufgabenliste als Eval nach jeder größeren Änderung, etwa Modellwechsel; (3) Kernerinnerungen, die jede Sitzung lädt (bei Cole `memory.md`), getrennt von Anweisungen; (4) Takt erst nach Vertrauen, und jeder automatische Lauf meldet, was er getan hat. Seit kokompass 0.1 (06.11.): (1) und (2) als `vorlage/pruefung/fragen.md` mit Beispiel, (4) als Regel in `METHODE.md`; (3) über die Startausgabe aus `person/`. Ob die Listen tatsächlich nach Änderungen laufen, ist nicht belegt. | L11 (frischer Eval-Lauf), L15 (Routinen) | teilweise (Vorlage), Lauf offen | nicht berührt | Agent (Technik) |
 
@@ -456,8 +490,9 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 
 | Nr | Lücke | bisher behandelt | Status | im MVP | entscheidet |
 |---|---|---|---|---|---|
-| L25 | **Firmeneigene Agenten neben den persönlichen.** Bisher kannte das Modell nur den Agenten der Person (Claude Code, Codex, Hermes) und dessen Unteragenten. Daneben braucht die Firma eigene Agenten: Änderungs-Prüfer, OS-Check, Routinen, Kontext-Ernte. Offen: welcher Harness (Kandidat Pi), welche Identität und welche Anmeldung (API-Schlüssel statt Abo), welche Werkzeuge je Agent, welche Abschottung, wer sie betreibt. Tristan, 07.11.: „ich denke es gibt mehrere“. | [Harness-Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md); L1, L10, L15 | offen; entschieden ist der Harness: Pi in Sandcastle für Firmen-Agenten (Tristan, 07.11.); Identität, Rechte, Betrieb offen | Änderungs-Prüfer als Pi-Agent in Sandcastle am Mac | Tristan |
+| L25 | **Firmeneigene Agenten neben den persönlichen.** Bisher kannte das Modell nur den Agenten der Person (Claude Code, Codex; früher auch Hermes, gestrichen am 10.11.2026) und dessen Unteragenten. Daneben braucht die Firma eigene Agenten: Änderungs-Prüfer, OS-Check, Routinen, Kontext-Ernte. Offen: welcher Harness (Kandidat Pi), welche Identität und welche Anmeldung (API-Schlüssel statt Abo), welche Werkzeuge je Agent, welche Abschottung, wer sie betreibt. Tristan, 07.11.: „ich denke es gibt mehrere“. | [Harness-Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md); L1, L10, L15 | offen; entschieden ist der Harness: Pi in Sandcastle für Firmen-Agenten (Tristan, 07.11.); Identität, Rechte, Betrieb offen | Änderungs-Prüfer als Pi-Agent in Sandcastle am Mac | Tristan |
 | L15 | Routinen: auf Antwort warten, fortsetzen, prüfen, ob alle gelaufen sind, doppelte Ereignisse erkennen | [recherche §3](docs/recherche.md), §4 C; Bericht §9.3 | Arbeitsannahme Archon als Werkstatt (Opus 5.5, 05.11.); Engine für Firmen offen | nicht berührt | Agent (Technik); Einschalten: Mensch |
+| L27 | **Installationen auf Zuruf.** Mitarbeitende bitten einen Agenten, etwas zu installieren: Programm, Paket, Skill oder MCP-Server. Offen: wer das darf, wo (Gerät, Sandbox, Server), unter wessen Identität, mit welcher Freigabe und wie es zurückgenommen wird. Tristan, 08.11.: „ob das geht oder dass dazwischen verschiedenen Usern mit unterschiedlichen Rechten unterscheiden kann“ | L6, L23, L25; [S15](docs/pruefszenarien.md#s15-installation-auf-zuruf) | offen | nicht berührt | Tristan |
 
 **Organisation und Recht**
 
@@ -465,7 +500,7 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 |---|---|---|---|---|---|
 | L16 | Personenbezug, Mitbestimmung, Modellanbieter; Audit-Log und Agenten-Gedächtnis als Leistungsdaten | `SICHERHEIT.md` §3; Bericht §6.4; [#15](https://github.com/enving/kobetriebssystem/issues/15) | offen | nicht berührt | Tristan |
 | L17 | Rollen: Prozessverantwortliche, Bereichsbesitzer, benannte Aufsicht je Agent | README, Tabelle zum AI Act (Art. 14) | offen | nicht berührt | Tristan |
-| L18 | AI Act und ISO/IEC 42001: Zuordnung, Risikoregister, Folgenabschätzung | README, Tabelle zum AI Act (OFFEN-Stellen); [#2](https://github.com/enving/kobetriebssystem/issues/2) | offen | nicht berührt; das MVP liefert nur Spuren | Tristan |
+| L18 | AI Act und ISO/IEC 42001: Zuordnung, Risikoregister, Folgenabschätzung | README, Tabelle zum AI Act (OFFEN-Stellen); [#2](https://github.com/enving/kobetriebssystem/issues/2); [Anbieterrolle und Pflichtenabdeckung](docs/architektur/anbieterrolle-und-pflichtenabdeckung-2026-11-09.md); Vorlage [`ki-inventar/`](ki-inventar/README.md) | offen | nicht berührt; das MVP liefert nur Spuren | Tristan |
 | L19 | Betrieb: Hosting, Modell und Kosten je Firma | Bericht ?5; [#16](https://github.com/enving/kobetriebssystem/issues/16) | offen | nicht berührt | Tristan |
 
 ## 10. Testentscheidungen
@@ -477,6 +512,8 @@ Die zwölf Lücken aus dem [Abgleich §2](docs/architektur/abgleich-ai-first-202
 - Vorbild ist `system/tests/pruefen.mjs` mit `faelle.json`: gleiche Fälle für alle Adapter, bekannte Umgehungen als „LÜCKE“
   markiert. Eine bekannte Lücke wird nie grün gezählt.
 - Prüffälle der Skills folgen `.agents/skills/_vorlage/evals/`.
+- Szenarien, an denen Harnesses und die nächsten Schritte geprüft werden, stehen in
+  [docs/pruefszenarien.md](docs/pruefszenarien.md).
 
 ## 11. Parkplatz
 
@@ -486,7 +523,7 @@ Ideen, die bewusst nicht jetzt bearbeitet werden (Tristan, 07.11.: „nicht zuvi
   bestimmten Rollen besondere Plugins bereitstellen. Stärkstes eingebautes Rechtemodell der geprüften Harnesses, aber
   Vorschau ([Recherche](docs/architektur/harness-firmenagenten-2026-11-07.md)).
 - **Microsoft für Mitarbeitende,** etwa Copilot, als weiteres Zielformat neben Claude und Codex (L4).
-- **Hermes in Slack** auf dem Server eines Kollegen als zentraler Bot (§6.3 Nr. 9).
+- ~~**Hermes in Slack** auf dem Server eines Kollegen als zentraler Bot (§6.3 Nr. 9).~~ Gestrichen am 10.11.2026 mit dem Hermes-Adapter.
 - **Harness²** (Google Research), um Skills und Prüfer anhand der Prüffälle zu verbessern.
 
 ## 12. Quellen
